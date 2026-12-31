@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APK Download Links — YouTube Resource | ऐप डाउनलोड संसाधन</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BRIGHT CRISP SURFACE PALETTE (100% OFFLINE)
+       ========================================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-tint: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent-primary: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-deep: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --indigo-soft: #eef2ff;
+      --indigo-text: #4338ca;
+      --indigo-border: #c7d2fe;
+
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --success-border: #a7f3d0;
+
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --warn-border: #fde68a;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 9999px;
+
+      --font-sans: "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 88% 8%, rgba(79, 70, 229, 0.05) 0%, transparent 42%),
+        var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      vertical-align: -2px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .svg-icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    .svg-icon-lg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* =========================================================================
+       2. PAGE SHELL & TOP HEADER
+       ========================================================================= */
+    .page-wrapper {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-primary), #4f46e5, #0ea5e9);
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--indigo-soft);
+      color: var(--indigo-text);
+      border: 1px solid var(--indigo-border);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 740px;
+    }
+
+    .hero-meta-strip {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .shortcut-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-card-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+
+    /* =========================================================================
+       3. SEARCH, FILTER & QUICK STATS BAR
+       ========================================================================= */
+    .control-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 38px 10px 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-subtle);
+      font-size: 14px;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--bg-card);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-tint);
+      color: var(--text-muted);
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear-btn:hover {
+      background: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-pill:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+    .filter-pill.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    }
+
+    /* =========================================================================
+       4. APK CARDS & PREVIEW ARTWORK (UN-CROPPED FULL IMAGE FIT)
+       ========================================================================= */
+    .apk-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .apk-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .apk-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
+    }
+
+    .apk-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Dedicated vertical layout inside preview-frame:
+       Top stage renders 100% of the image with object-fit: contain;
+       Bottom caption footer sits cleanly below so zero pixels are overlapped or cut off. */
+    .preview-frame {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, #f8fafc 0%, #eff6ff 55%, #eef2ff 100%);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .preview-frame:hover {
+      border-color: var(--accent-border);
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
+    }
+
+    .preview-media-stage {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      border-radius: var(--radius-sm);
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .preview-frame:hover .preview-media-stage img,
+    .preview-frame:hover .fallback-art {
+      transform: scale(1.03);
+    }
+
+    .fallback-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    /* Dedicated caption footer below the image area (never covers image edges) */
+    .preview-overlay-tag {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .preview-chip {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 66%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-expand-chip {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      border: 1px solid var(--accent-border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .apk-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .apk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .apk-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .apk-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .apk-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-card-subtle);
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .apk-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .link-preview-box {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .link-url-text {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .link-source-label {
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       5. BUTTONS & ACTION BAR
+       ========================================================================= */
+    .apk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #3b82f6 0%, var(--accent-primary) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-hover) 100%);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      border-color: var(--accent-border);
+    }
+
+    .btn-secondary:hover {
+      background: #dbeafe;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-state h3 {
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    /* =========================================================================
+       6. INTERACTIVE HINDI INSTALLATION GUIDE & NOTICE
+       ========================================================================= */
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .guide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .guide-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .guide-tab-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .guide-tab-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-primary);
+    }
+
+    .guide-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-deep);
+    }
+
+    .guide-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .guide-step-item {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .guide-step-item strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       7. MODALS (LIGHTBOX & QUICK-EDIT CUSTOMIZER) & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 680px;
+      overflow: hidden;
+      animation: modalPop 0.18s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      background: var(--bg-tint);
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      max-height: 62vh;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 58vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    .lightbox-stage .fallback-art {
+      aspect-ratio: 16 / 10;
+      max-height: 58vh;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-subtle);
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: var(--bg-card);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background: var(--bg-card-subtle);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast-item {
+      background: var(--text-primary);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastSlide 0.2s ease-out;
+    }
+
+    .toast-item.is-success {
+      background: var(--success-text);
+    }
+
+    .toast-item.is-warn {
+      background: var(--warn-text);
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (min-width: 640px) {
+      .page-wrapper {
+        padding: 32px 20px 64px;
+      }
+      .hero-header {
+        padding: 28px;
+      }
+      .hero-title {
+        font-size: 30px;
+      }
+      .form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .control-row {
+        flex-direction: row;
+        align-items: center;
+      }
+      .apk-card {
+        padding: 24px;
+      }
+      .apk-card-main {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 22px;
+      }
+      .preview-frame {
+        width: 264px;
+        flex-shrink: 0;
+      }
+      .preview-media-stage {
+        flex: 1;
+        aspect-ratio: auto;
+        min-height: 156px;
+        padding: 12px;
+      }
+      .guide-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Inline SVG Icon Sprite (Zero External Dependencies) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-download" viewBox="0 0 24 24">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </symbol>
+    <symbol id="ico-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </symbol>
+    <symbol id="ico-edit" viewBox="0 0 24 24">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+    </symbol>
+    <symbol id="ico-expand" viewBox="0 0 24 24">
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <polyline points="9 21 3 21 3 15"></polyline>
+      <line x1="21" y1="3" x2="14" y2="10"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    </symbol>
+    <symbol id="ico-video" viewBox="0 0 24 24">
+      <polygon points="23 7 16 12 23 17 23 7"></polygon>
+      <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+    </symbol>
+    <symbol id="ico-image" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+      <polyline points="21 15 16 10 5 21"></polyline>
+    </symbol>
+    <symbol id="ico-reset" viewBox="0 0 24 24">
+      <polyline points="23 4 23 10 17 10"></polyline>
+      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+    </symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </symbol>
+  </svg>
+
+  <div class="page-wrapper">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div class="badge-group">
+          <span class="badge-primary">
+            <svg class="svg-icon svg-icon-sm"><use href="#ico-video"></use></svg>
+            YouTube वीडियो संसाधन
+          </span>
+          <span class="badge-secondary">
+            <svg class="svg-icon svg-icon-sm"><use href="#ico-shield"></use></svg>
+            100% ऑफ़लाइन तैयार • Google Drive डायरेक्ट
+          </span>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" id="resetAllBtn" class="btn btn-ghost btn-sm" title="डिफ़ॉल्ट विवरण व फ़ोटो रीसेट करें">
+            <svg class="svg-icon svg-icon-sm"><use href="#ico-reset"></use></svg>
+            डिफ़ॉल्ट रीसेट करें
+          </button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">ऐप डाउनलोड लिंक (APK Files)</h1>
+      <p class="hero-subtitle">
+        वीडियो में दिखाए गए पाँचों एप्लिकेशन नीचे दिए गए Google Drive लिंक से डाउनलोड करें।
+      </p>
+
+      <div class="hero-meta-strip">
+        <span id="visibleCountText">5 एप्लिकेशन उपलब्ध (Film Tv APK, Movie Box APK, ViewMyBoard APK, Movie Box TV APK &amp; NetMirror APK)</span>
+        <div class="shortcut-hint">
+          <span>शॉर्टकट:</span>
+          <kbd>/</kbd><span>खोजें</span>
+          <kbd>Esc</kbd><span>बंद करें</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="control-bar" aria-label="खोजें और फ़िल्टर करें">
+      <div class="control-row">
+        <div class="search-box">
+          <svg class="svg-icon search-icon"><use href="#ico-search"></use></svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="ऐप नाम, विवरण, वर्शन या फ़ाइल से खोजें (जैसे: Film Tv, Movie Box, ViewMyBoard, Movie Box TV, NetMirror)..."
+            aria-label="APK खोजें"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn hidden" title="खोज साफ़ करें">✕</button>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="APK फ़िल्टर">
+          <button type="button" class="filter-pill active" data-filter="all">सभी (5)</button>
+          <button type="button" class="filter-pill" data-filter="film-tv">Film Tv APK</button>
+          <button type="button" class="filter-pill" data-filter="movie-box">Movie Box APK</button>
+          <button type="button" class="filter-pill" data-filter="view-my-board">ViewMyBoard APK</button>
+          <button type="button" class="filter-pill" data-filter="movie-box-tv">Movie Box TV APK</button>
+          <button type="button" class="filter-pill" data-filter="netmirror">NetMirror APK</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- APK Cards Container -->
+    <main id="apkGrid" class="apk-grid" aria-live="polite"></main>
+
+    <!-- Interactive Installation Guide in Hindi -->
+    <section class="guide-card" aria-label="इंस्टॉल करने की जानकारी">
+      <div class="guide-header">
+        <div class="guide-title-wrap">
+          <svg class="svg-icon svg-icon-lg" style="color: var(--accent-primary);"><use href="#ico-shield"></use></svg>
+          <span>इंस्टॉल करने की जानकारी (Step-by-Step Guide)</span>
+        </div>
+
+        <div class="guide-tabs" role="tablist">
+          <button type="button" class="guide-tab-btn active" data-guide-tab="unknown">Unknown Sources</button>
+          <button type="button" class="guide-tab-btn" data-guide-tab="download">Download &amp; Verify</button>
+          <button type="button" class="guide-tab-btn" data-guide-tab="install">Install &amp; Troubleshoot</button>
+        </div>
+      </div>
+
+      <div id="guideStepsContainer" class="guide-steps"></div>
+    </section>
+  </div>
+
+  <!-- Lightbox / Preview Modal -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="lightboxTitle" class="modal-title">प्रीव्यू</h2>
+          <p id="lightboxSub" style="font-size: 12px; color: var(--text-muted);"></p>
+        </div>
+        <button type="button" id="closeLightboxBtn" class="modal-close" aria-label="बंद करें">
+          <svg class="svg-icon"><use href="#ico-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="lightboxStage" class="lightbox-stage"></div>
+      </div>
+      <div class="modal-footer">
+        <span id="lightboxFileInfo" style="font-size: 12px; font-family: var(--font-mono); color: var(--text-muted);"></span>
+        <div class="modal-footer-right">
+          <button type="button" id="lightboxEditBtn" class="btn btn-secondary btn-sm">
+            <svg class="svg-icon svg-icon-sm"><use href="#ico-edit"></use></svg>
+            विवरण / फ़ोटो बदलें
+          </button>
+          <button type="button" id="lightboxDoneBtn" class="btn btn-primary btn-sm">बंद करें</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick-Edit Metadata & Local Preview Modal -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="editModalTitle" class="modal-title">APK विवरण व प्रीव्यू संपादित करें</h2>
+        <button type="button" id="closeEditModalBtn" class="modal-close" aria-label="बंद करें">
+          <svg class="svg-icon"><use href="#ico-close"></use></svg>
+        </button>
+      </div>
+
+      <form id="editApkForm">
+        <div class="modal-body">
+          <input type="hidden" id="editApkId" />
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="editTitleInput" class="form-label">ऐप का नाम (Title)</label>
+              <input type="text" id="editTitleInput" class="form-control" required />
+            </div>
+            <div class="form-field">
+              <label for="editMetaInput" class="form-label">वर्शन व साइज़ (Meta)</label>
+              <input type="text" id="editMetaInput" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="editDescInput" class="form-label">विवरण (Description)</label>
+            <textarea id="editDescInput" class="form-control" required></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="editUrlInput" class="form-label">Google Drive डाउनलोड लिंक</label>
+            <input type="url" id="editUrlInput" class="form-control" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="editImagePathInput" class="form-label">प्रीव्यू इमेज पाथ / लिंक (Local JPG)</label>
+              <input type="text" id="editImagePathInput" class="form-control" placeholder="film tv.jpg, movie box.jpg, viewmyboard.jpg, movie box tv.jpg या Netmirror.jpg" />
+            </div>
+            <div class="form-field">
+              <label for="editImageFileInput" class="form-label">या स्थानीय फ़ाइल चुनें (Offline File)</label>
+              <input type="file" id="editImageFileInput" accept="image/*" class="form-control" style="padding: 7px 10px;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="resetSingleApkBtn" class="btn btn-ghost btn-sm">
+            <svg class="svg-icon svg-icon-sm"><use href="#ico-reset"></use></svg>
+            इस ऐप का डिफ़ॉल्ट
+          </button>
+          <div class="modal-footer-right">
+            <button type="button" id="cancelEditBtn" class="btn btn-ghost btn-sm">रद्द करें</button>
+            <button type="submit" class="btn btn-primary btn-sm">सहेजें (Save)</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "yt_apk_download_hub_v4";
+
+      // Original preserved content & exact Google Drive links + referenced preview JPGs
+      const DEFAULT_APKS = [
+        {
+          id: "film-tv",
+          title: "Film Tv APK",
+          meta: "वर्शन: v1.0 | साइज़: -- MB",
+          desc: "इस पहली APK फ़ाइल का संक्षिप्त विवरण यहाँ लिखें (जैसे: मुख्य ऐप या टूल)।",
+          buttonLabel: "APK 1 डाउनलोड करें (Google Drive)",
+          url: "https://drive.google.com/file/d/1r-_UcD-NBIbr1i6AyaXHJbYbtAgIRfC5/view?usp=drivesdk",
+          imageSrc: "film tv.jpg",
+          customDataUrl: "",
+          badgeText: "APK 1 • Film Tv",
+          accentTheme: "blue"
+        },
+        {
+          id: "movie-box",
+          title: "Movie Box APK",
+          meta: "वर्शन: v1.0 | साइज़: -- MB",
+          desc: "इस दूसरी APK फ़ाइल का संक्षिप्त विवरण यहाँ लिखें (जैसे: Companion ऐप या अपडेट)।",
+          buttonLabel: "APK 2 डाउनलोड करें (Google Drive)",
+          url: "https://drive.google.com/file/d/1Uv3eggz-ZQCxrzG-oAAzCziVJk6LCgpz/view?usp=drivesdk",
+          imageSrc: "movie box.jpg",
+          customDataUrl: "",
+          badgeText: "APK 2 • Movie Box",
+          accentTheme: "indigo"
+        },
+        {
+          id: "view-my-board",
+          title: "ViewMyBoard APK",
+          meta: "वर्शन: v1.0 | साइज़: -- MB",
+          desc: "इस तीसरी APK फ़ाइल का संक्षिप्त विवरण यहाँ लिखें (जैसे: डिजिटल व्हाइटबोर्ड या स्टडी ऐप)।",
+          buttonLabel: "APK 3 डाउनलोड करें (Google Drive)",
+          url: "https://drive.google.com/file/d/1qpmdkbwVtrPJNnj--DYEE8Y0tC2JsaZI/view?usp=drivesdk",
+          imageSrc: "viewmyboard.jpg",
+          customDataUrl: "",
+          badgeText: "APK 3 • ViewMyBoard",
+          accentTheme: "sky"
+        },
+        {
+          id: "movie-box-tv",
+          title: "Movie Box TV APK",
+          meta: "वर्शन: v1.0 | साइज़: -- MB",
+          desc: "इस चौथी APK फ़ाइल का संक्षिप्त विवरण यहाँ लिखें (जैसे: Android TV / स्मार्ट टीवी के लिए Movie Box ऐप)।",
+          buttonLabel: "APK 4 डाउनलोड करें (Google Drive)",
+          url: "https://drive.google.com/file/d/1HP1q-JEiM4az-2Nlf8KE2GeY4SK6tTjW/view?usp=drivesdk",
+          imageSrc: "movie box tv.jpg",
+          customDataUrl: "",
+          badgeText: "APK 4 • Movie Box TV",
+          accentTheme: "teal"
+        },
+        {
+          id: "netmirror",
+          title: "NetMirror APK",
+          meta: "वर्शन: v1.0 | साइज़: -- MB",
+          desc: "इस पाँचवीं APK फ़ाइल का संक्षिप्त विवरण यहाँ लिखें (जैसे: मूवीज़ और वेब सीरीज़ स्ट्रीमिंग के लिए NetMirror ऐप)।",
+          buttonLabel: "APK 5 डाउनलोड करें (Google Drive)",
+          url: "https://drive.google.com/file/d/1hUJr8FSlMko8YFZ3Eu9MW4G82jAVHTjC/view?usp=drivesdk",
+          imageSrc: "Netmirror.jpg",
+          customDataUrl: "",
+          badgeText: "APK 5 • NetMirror",
+          accentTheme: "rose"
+        }
+      ];
+
+      const GUIDE_CONTENT = {
+        unknown: [
+          {
+            num: "1",
+            text: "<strong>सेटिंग्स खोलें:</strong> यदि फ़ोन में \"Install from unknown sources\" या \"अज्ञात स्रोतों से इंस्टॉल करें\" का विकल्प दिखे, तो सेटिंग्स पर टैप करें।"
+          },
+          {
+            num: "2",
+            text: "<strong>ब्राउज़र / फ़ाइल मैनेजर चुनें:</strong> जिस ब्राउज़र (Chrome आदि) या फ़ाइल मैनेजर से आपने फ़ाइल खोली है, उसे चुनें।"
+          },
+          {
+            num: "3",
+            text: "<strong>अनुमति दें:</strong> \"Allow from this source\" (इस स्रोत से अनुमति दें) टॉगल ऑन करें और वापस इंस्टॉल स्क्रीन पर आएं।"
+          }
+        ],
+        download: [
+          {
+            num: "1",
+            text: "<strong>Google Drive लिंक खोलें:</strong> ऊपर दिए गए डाउनलोड बटन से Google Drive फ़ाइल पेज खोलें और डाउनलोड शुरू करें।"
+          },
+          {
+            num: "2",
+            text: "<strong>डाउनलोड पूरा होने दें:</strong> फ़ाइल डाउनलोड होने के दौरान पेज बंद न करें और नेटवर्क कनेक्शन स्थिर रखें।"
+          },
+          {
+            num: "3",
+            text: "<strong>फ़ाइल जांचें:</strong> Downloads फ़ोल्डर में जाकर देखें कि फ़ाइल का नाम सही है और डाउनलोड 100% पूरा हो चुका है।"
+          }
+        ],
+        install: [
+          {
+            num: "1",
+            text: "<strong>APK पर टैप करें:</strong> फ़ाइल डाउनलोड होने के बाद नोटिफिकेशन या Downloads फ़ोल्डर से APK फ़ाइल पर टैप करके इंस्टॉल करें।"
+          },
+          {
+            num: "2",
+            text: "<strong>Play Protect / सुरक्षा चेतावनी:</strong> यदि Google Play Protect चेतावनी दिखाए, तो विवरण जांचें या \"More details / Install anyway\" विकल्प समझदारी से चुनें।"
+          },
+          {
+            num: "3",
+            text: "<strong>स्टोरेज समस्या हो तो:</strong> यदि इंस्टॉल न हो, तो फ़ोन में खाली स्टोरेज जांचें, पुराना वर्शन हटाकर देखें और डिवाइस रीस्टार्ट करें।"
+          }
+        ]
+      };
+
+      let state = loadState();
+      let activeFilter = "all";
+      let searchQuery = "";
+      let activeGuideTab = "unknown";
+      let activeModalApkId = null;
+
+      // DOM References
+      const apkGrid = document.getElementById("apkGrid");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const visibleCountText = document.getElementById("visibleCountText");
+      const guideStepsContainer = document.getElementById("guideStepsContainer");
+
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxSub = document.getElementById("lightboxSub");
+      const lightboxStage = document.getElementById("lightboxStage");
+      const lightboxFileInfo = document.getElementById("lightboxFileInfo");
+
+      const editModal = document.getElementById("editModal");
+      const editApkForm = document.getElementById("editApkForm");
+      const editApkIdInput = document.getElementById("editApkId");
+      const editTitleInput = document.getElementById("editTitleInput");
+      const editMetaInput = document.getElementById("editMetaInput");
+      const editDescInput = document.getElementById("editDescInput");
+      const editUrlInput = document.getElementById("editUrlInput");
+      const editImagePathInput = document.getElementById("editImagePathInput");
+      const editImageFileInput = document.getElementById("editImageFileInput");
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaults();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.apks) || parsed.apks.length === 0) {
+            return cloneDefaults();
+          }
+
+          const savedMap = new Map(parsed.apks.map((item) => [item.id, item]));
+          const mergedApks = DEFAULT_APKS.map((fallback) => {
+            const item = savedMap.get(fallback.id);
+            if (!item) return { ...fallback };
+            return {
+              id: item.id || fallback.id,
+              title: item.title || fallback.title,
+              meta: item.meta || fallback.meta,
+              desc: item.desc || fallback.desc,
+              buttonLabel: item.buttonLabel || fallback.buttonLabel,
+              url: item.url || fallback.url,
+              imageSrc: item.imageSrc !== undefined ? item.imageSrc : fallback.imageSrc,
+              customDataUrl: item.customDataUrl || "",
+              badgeText: item.badgeText || fallback.badgeText,
+              accentTheme: item.accentTheme || fallback.accentTheme
+            };
+          });
+
+          return { apks: mergedApks };
+        } catch (_err) {
+          return cloneDefaults();
+        }
+      }
+
+      function cloneDefaults() {
+        return {
+          apks: DEFAULT_APKS.map((d) => ({ ...d }))
+        };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          showToast("स्टोरेज सीमा के कारण कुछ बदलाव सेव नहीं हो सके।", "warn");
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function iconMarkup(name, extraClass = "") {
+        return `<svg class="svg-icon ${extraClass}" aria-hidden="true"><use href="#ico-${name}"></use></svg>`;
+      }
+
+      /**
+       * Offline fallback artwork rendered when local `film tv.jpg`, `movie box.jpg`,
+       * `viewmyboard.jpg`, `movie box tv.jpg`, or `Netmirror.jpg` is not placed beside the HTML file yet.
+       */
+      function renderFallbackArtwork(apk) {
+        const isFilmTv = apk.id === "film-tv";
+        const isViewMyBoard = apk.id === "view-my-board";
+        const isMovieBoxTv = apk.id === "movie-box-tv";
+        const isNetMirror = apk.id === "netmirror";
+
+        const gradStart = isFilmTv
+          ? "#2563eb"
+          : isViewMyBoard
+          ? "#0284c7"
+          : isMovieBoxTv
+          ? "#0d9488"
+          : isNetMirror
+          ? "#e11d48"
+          : "#4f46e5";
+        const gradEnd = isFilmTv
+          ? "#0ea5e9"
+          : isViewMyBoard
+          ? "#2563eb"
+          : isMovieBoxTv
+          ? "#2563eb"
+          : isNetMirror
+          ? "#4f46e5"
+          : "#2563eb";
+        const label = isFilmTv
+          ? "FILM TV PREVIEW"
+          : isViewMyBoard
+          ? "VIEWMYBOARD PREVIEW"
+          : isMovieBoxTv
+          ? "MOVIE BOX TV PREVIEW"
+          : isNetMirror
+          ? "NETMIRROR PREVIEW"
+          : "MOVIE BOX PREVIEW";
+        const fileHint = apk.customDataUrl ? "Local File Active" : (apk.imageSrc || "Preview");
+
+        const screenContent = isFilmTv
+          ? `<polygon points="184,74 184,112 218,93" fill="#38bdf8" />
+             <rect x="104" y="130" width="192" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+             <rect x="104" y="130" width="118" height="5" rx="2.5" fill="#3b82f6" />`
+          : isViewMyBoard
+          ? `<rect x="102" y="50" width="196" height="86" rx="6" fill="#f8fafc" />
+             <path d="M118 106 Q 145 64, 174 96 T 230 78" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" />
+             <rect x="118" y="62" width="44" height="8" rx="4" fill="#93c5fd" />
+             <rect x="118" y="118" width="76" height="6" rx="3" fill="#cbd5e1" />
+             <line x1="252" y1="68" x2="278" y2="112" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" />
+             <polygon points="274,114 282,110 282,120" fill="#0f172a" />`
+          : isMovieBoxTv
+          ? `<rect x="102" y="52" width="118" height="56" rx="6" fill="#0d9488" opacity="0.92" />
+             <polygon points="154,70 154,90 172,80" fill="#ffffff" />
+             <rect x="228" y="52" width="70" height="25" rx="5" fill="#38bdf8" opacity="0.9" />
+             <rect x="228" y="83" width="70" height="25" rx="5" fill="#6366f1" opacity="0.85" />
+             <rect x="102" y="116" width="58" height="20" rx="4" fill="rgba(255,255,255,0.22)" />
+             <rect x="168" y="116" width="58" height="20" rx="4" fill="rgba(255,255,255,0.16)" />
+             <rect x="234" y="116" width="64" height="20" rx="4" fill="rgba(255,255,255,0.16)" />`
+          : isNetMirror
+          ? `<rect x="104" y="52" width="88" height="72" rx="7" fill="#e11d48" opacity="0.92" />
+             <polygon points="140,76 140,100 160,88" fill="#ffffff" />
+             <rect x="208" y="52" width="88" height="72" rx="7" fill="#4f46e5" opacity="0.82" />
+             <polygon points="260,76 260,100 240,88" fill="#ffffff" opacity="0.9" />
+             <line x1="200" y1="48" x2="200" y2="132" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="4 4" />
+             <rect x="104" y="132" width="192" height="5" rx="2.5" fill="rgba(255,255,255,0.2)" />
+             <rect x="104" y="132" width="132" height="5" rx="2.5" fill="#fb7185" />`
+          : `<rect x="112" y="58" width="44" height="64" rx="6" fill="#3b82f6" opacity="0.85" />
+             <rect x="166" y="54" width="52" height="72" rx="6" fill="#6366f1" />
+             <rect x="228" y="58" width="44" height="64" rx="6" fill="#0ea5e9" opacity="0.85" />`;
+
+        return `
+          <svg class="fallback-art" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(apk.title)} preview">
+            <defs>
+              <linearGradient id="bgGrad-${escapeHtml(apk.id)}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${gradStart}" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="${gradEnd}" stop-opacity="0.06" />
+              </linearGradient>
+              <linearGradient id="pillGrad-${escapeHtml(apk.id)}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${gradStart}" />
+                <stop offset="100%" stop-color="${gradEnd}" />
+              </linearGradient>
+            </defs>
+            <rect width="400" height="250" rx="12" fill="url(#bgGrad-${escapeHtml(apk.id)})" />
+            <circle cx="330" cy="48" r="56" fill="${gradStart}" opacity="0.08" />
+            <circle cx="64" cy="212" r="44" fill="${gradEnd}" opacity="0.08" />
+
+            <!-- Screen / Media Frame -->
+            <rect x="78" y="28" width="244" height="142" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <rect x="90" y="40" width="220" height="106" rx="9" fill="#0f172a" />
+            ${screenContent}
+            <circle cx="200" cy="157" r="4" fill="#94a3b8" />
+
+            <!-- Label Pill -->
+            <rect x="96" y="182" width="208" height="26" rx="13" fill="url(#pillGrad-${escapeHtml(apk.id)})" />
+            <text x="200" y="199" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="system-ui, sans-serif" letter-spacing="0.06em">${label}</text>
+            <text x="200" y="226" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600" font-family="ui-monospace, monospace">${escapeHtml(fileHint)}</text>
+          </svg>
+        `;
+      }
+
+      function getFilteredApks() {
+        const q = searchQuery.trim().toLowerCase();
+        return state.apks.filter((apk) => {
+          const filterMatch = activeFilter === "all" || apk.id === activeFilter;
+          if (!filterMatch) return false;
+          if (!q) return true;
+          const haystack = [
+            apk.title,
+            apk.meta,
+            apk.desc,
+            apk.url,
+            apk.imageSrc,
+            apk.badgeText
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function renderApks() {
+        const items = getFilteredApks();
+        visibleCountText.textContent = `${items.length} / ${state.apks.length} एप्लिकेशन दिख रहे हैं • Google Drive संसाधन`;
+
+        if (items.length === 0) {
+          apkGrid.innerHTML = `
+            <div class="empty-state">
+              ${iconMarkup("search", "svg-icon-lg")}
+              <h3>कोई मैचिंग APK नहीं मिला</h3>
+              <p>खोज शब्द या फ़िल्टर बदलकर देखें, या सभी एप्लिकेशन देखने के लिए फ़िल्टर रीसेट करें।</p>
+              <button type="button" id="emptyResetBtn" class="btn btn-secondary btn-sm">फ़िल्टर साफ़ करें</button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById("emptyResetBtn");
+          if (emptyBtn) {
+            emptyBtn.addEventListener("click", () => {
+              searchQuery = "";
+              activeFilter = "all";
+              searchInput.value = "";
+              clearSearchBtn.classList.add("hidden");
+              syncFilterPills();
+              renderApks();
+            });
+          }
+          return;
+        }
+
+        apkGrid.innerHTML = items
+          .map((apk) => {
+            const activeImgSrc = apk.customDataUrl || (apk.imageSrc || "").trim();
+            const imageMarkup = activeImgSrc
+              ? `<img src="${escapeHtml(activeImgSrc)}" alt="${escapeHtml(apk.title)} Preview" class="js-apk-thumb" data-apk-id="${escapeHtml(apk.id)}" />`
+              : renderFallbackArtwork(apk);
+
+            const sourceLabel = apk.customDataUrl
+              ? "Local File"
+              : (apk.imageSrc || "Built-in Preview");
+
+            return `
+              <article class="apk-card" data-id="${escapeHtml(apk.id)}">
+                <div class="apk-card-main">
+                  <div class="preview-frame js-open-lightbox" data-apk-id="${escapeHtml(apk.id)}" title="${escapeHtml(apk.title)} का बड़ा प्रीव्यू देखें">
+                    <div class="preview-media-stage">
+                      ${imageMarkup}
+                    </div>
+                    <div class="preview-overlay-tag">
+                      <span class="preview-chip">
+                        ${iconMarkup("image", "svg-icon-sm")}
+                        ${escapeHtml(sourceLabel)}
+                      </span>
+                      <span class="preview-expand-chip">
+                        ${iconMarkup("expand", "svg-icon-sm")}
+                        प्रीव्यू
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="apk-content">
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                      <div class="apk-top">
+                        <div class="apk-title-row">
+                          <h2 class="apk-title">${escapeHtml(apk.title)}</h2>
+                          <span class="verified-pill">
+                            ${iconMarkup("check", "svg-icon-sm")}
+                            Google Drive लिंक तैयार
+                          </span>
+                        </div>
+                        <span class="apk-meta">${escapeHtml(apk.meta)}</span>
+                      </div>
+
+                      <p class="apk-desc">${escapeHtml(apk.desc)}</p>
+
+                      <div class="link-preview-box">
+                        <span class="link-url-text" title="${escapeHtml(apk.url)}">${escapeHtml(apk.url)}</span>
+                        <span class="link-source-label">Drive SDK</span>
+                      </div>
+                    </div>
+
+                    <div class="apk-actions">
+                      <a
+                        class="btn btn-primary"
+                        href="${escapeHtml(apk.url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        ${iconMarkup("download")}
+                        ${escapeHtml(apk.buttonLabel)}
+                      </a>
+
+                      <button
+                        type="button"
+                        class="btn btn-secondary js-copy-link"
+                        data-apk-id="${escapeHtml(apk.id)}"
+                        title="Google Drive लिंक कॉपी करें"
+                      >
+                        ${iconMarkup("copy")}
+                        <span>लिंक कॉपी करें</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="btn btn-ghost js-edit-apk"
+                        data-apk-id="${escapeHtml(apk.id)}"
+                        title="विवरण, वर्शन या प्रीव्यू इमेज बदलें"
+                      >
+                        ${iconMarkup("edit")}
+                        <span>संपादित करें</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Attach graceful offline fallback listener if local image file is missing
+        apkGrid.querySelectorAll("img.js-apk-thumb").forEach((imgEl) => {
+          imgEl.addEventListener("error", () => {
+            const apkId = imgEl.getAttribute("data-apk-id");
+            const apkObj = state.apks.find((a) => a.id === apkId);
+            const stageEl = imgEl.parentElement;
+            if (apkObj && stageEl) {
+              imgEl.remove();
+              stageEl.insertAdjacentHTML("afterbegin", renderFallbackArtwork(apkObj));
+            }
+          });
+        });
+
+        // Bind card action buttons
+        apkGrid.querySelectorAll(".js-open-lightbox").forEach((el) => {
+          el.addEventListener("click", () => {
+            openLightbox(el.getAttribute("data-apk-id"));
+          });
+        });
+
+        apkGrid.querySelectorAll(".js-copy-link").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const apkId = btn.getAttribute("data-apk-id");
+            const apkObj = state.apks.find((a) => a.id === apkId);
+            if (!apkObj) return;
+            await copyTextToClipboard(apkObj.url, btn);
+          });
+        });
+
+        apkGrid.querySelectorAll(".js-edit-apk").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openEditModal(btn.getAttribute("data-apk-id"));
+          });
+        });
+      }
+
+      async function copyTextToClipboard(text, triggerBtn) {
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          }
+        } catch (_err) {
+          copied = false;
+        }
+
+        if (!copied) {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = text;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            copied = document.execCommand("copy");
+          } catch (_e) {
+            copied = false;
+          }
+          document.body.removeChild(tempInput);
+        }
+
+        if (copied) {
+          showToast("Copied! Google Drive लिंक कॉपी हो गया है।", "success");
+          if (triggerBtn) {
+            const labelSpan = triggerBtn.querySelector("span");
+            const originalText = labelSpan ? labelSpan.textContent : "";
+            if (labelSpan) labelSpan.textContent = "Copied!";
+            setTimeout(() => {
+              if (labelSpan && originalText) labelSpan.textContent = originalText;
+            }, 1600);
+          }
+        } else {
+          showToast("लिंक कॉपी नहीं हो सका — कृपया लिंक बॉक्स से सीधे कॉपी करें।", "warn");
+        }
+      }
+
+      function renderGuide() {
+        const steps = GUIDE_CONTENT[activeGuideTab] || GUIDE_CONTENT.unknown;
+        guideStepsContainer.innerHTML = steps
+          .map(
+            (s) => `
+              <div class="guide-step-item">
+                <span class="step-num">${escapeHtml(s.num)}</span>
+                <div>${s.text}</div>
+              </div>
+            `
+          )
+          .join("");
+
+        document.querySelectorAll(".guide-tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-guide-tab") === activeGuideTab);
+        });
+      }
+
+      function syncFilterPills() {
+        document.querySelectorAll(".filter-pill").forEach((pill) => {
+          pill.classList.toggle("active", pill.getAttribute("data-filter") === activeFilter);
+        });
+      }
+
+      // Lightbox Modal Controls
+      function openLightbox(apkId) {
+        const apk = state.apks.find((a) => a.id === apkId);
+        if (!apk) return;
+        activeModalApkId = apk.id;
+
+        lightboxTitle.textContent = `${apk.title} — प्रीव्यू`;
+        lightboxSub.textContent = apk.meta;
+        lightboxFileInfo.textContent = `Preview Target: ${apk.customDataUrl ? "Uploaded Local Image" : (apk.imageSrc || "Offline Fallback")}`;
+
+        const src = apk.customDataUrl || (apk.imageSrc || "").trim();
+        if (src) {
+          lightboxStage.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(apk.title)} Large Preview" id="lightboxImgEl" />`;
+          const lbImg = document.getElementById("lightboxImgEl");
+          if (lbImg) {
+            lbImg.addEventListener("error", () => {
+              lightboxStage.innerHTML = renderFallbackArtwork(apk);
+            });
+          }
+        } else {
+          lightboxStage.innerHTML = renderFallbackArtwork(apk);
+        }
+
+        lightboxModal.classList.remove("hidden");
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add("hidden");
+      }
+
+      // Quick-Edit Modal Controls
+      function openEditModal(apkId) {
+        const apk = state.apks.find((a) => a.id === apkId);
+        if (!apk) return;
+        activeModalApkId = apk.id;
+
+        editApkIdInput.value = apk.id;
+        editTitleInput.value = apk.title;
+        editMetaInput.value = apk.meta;
+        editDescInput.value = apk.desc;
+        editUrlInput.value = apk.url;
+        editImagePathInput.value = apk.imageSrc || "";
+        editImageFileInput.value = "";
+
+        editModal.classList.remove("hidden");
+        editTitleInput.focus();
+      }
+
+      function closeEditModal() {
+        editModal.classList.add("hidden");
+      }
+
+      function showToast(message, variant = "default") {
+        const container = document.getElementById("toastContainer");
+        const toast = document.createElement("div");
+        toast.className = `toast-item ${variant === "success" ? "is-success" : variant === "warn" ? "is-warn" : ""}`;
+        toast.innerHTML = `${iconMarkup(variant === "success" ? "check" : "shield", "svg-icon-sm")}<span>${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(6px)";
+          toast.style.transition = "all 0.2s ease";
+          setTimeout(() => toast.remove(), 220);
+        }, 2600);
+      }
+
+      // Event Listeners
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+        renderApks();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderApks();
+        searchInput.focus();
+      });
+
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeFilter = pill.getAttribute("data-filter");
+          syncFilterPills();
+          renderApks();
+        });
+      });
+
+      document.querySelectorAll(".guide-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeGuideTab = btn.getAttribute("data-guide-tab");
+          renderGuide();
+        });
+      });
+
+      document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
+      document.getElementById("lightboxDoneBtn").addEventListener("click", closeLightbox);
+      lightboxModal.addEventListener("click", (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      document.getElementById("lightboxEditBtn").addEventListener("click", () => {
+        const targetId = activeModalApkId;
+        closeLightbox();
+        if (targetId) openEditModal(targetId);
+      });
+
+      document.getElementById("closeEditModalBtn").addEventListener("click", closeEditModal);
+      document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+      editModal.addEventListener("click", (e) => {
+        if (e.target === editModal) closeEditModal();
+      });
+
+      editImageFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const apkId = editApkIdInput.value;
+          const apkObj = state.apks.find((a) => a.id === apkId);
+          if (apkObj && typeof reader.result === "string") {
+            apkObj.customDataUrl = reader.result;
+            showToast(`"${file.name}" प्रीव्यू के लिए लोड हो गई है।`, "success");
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      editApkForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const apkId = editApkIdInput.value;
+        const apkObj = state.apks.find((a) => a.id === apkId);
+        if (!apkObj) return;
+
+        const nextImgPath = editImagePathInput.value.trim();
+        if (nextImgPath !== apkObj.imageSrc && !editImageFileInput.files.length) {
+          apkObj.customDataUrl = "";
+        }
+
+        apkObj.title = editTitleInput.value.trim() || apkObj.title;
+        apkObj.meta = editMetaInput.value.trim() || apkObj.meta;
+        apkObj.desc = editDescInput.value.trim() || apkObj.desc;
+        apkObj.url = editUrlInput.value.trim() || apkObj.url;
+        apkObj.imageSrc = nextImgPath;
+
+        saveState();
+        closeEditModal();
+        renderApks();
+        showToast(`${apkObj.title} का विवरण सुरक्षित हो गया।`, "success");
+      });
+
+      document.getElementById("resetSingleApkBtn").addEventListener("click", () => {
+        const apkId = editApkIdInput.value;
+        const defaultItem = DEFAULT_APKS.find((d) => d.id === apkId);
+        const idx = state.apks.findIndex((a) => a.id === apkId);
+        if (!defaultItem || idx === -1) return;
+
+        state.apks[idx] = { ...defaultItem };
+        saveState();
+        closeEditModal();
+        renderApks();
+        showToast(`${defaultItem.title} डिफ़ॉल्ट पर रीसेट हो गया।`, "success");
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        state = cloneDefaults();
+        saveState();
+        renderApks();
+        showToast("सभी APK विवरण और प्रीव्यू डिफ़ॉल्ट पर रीसेट हो गए।", "success");
+      });
+
+      // Keyboard Shortcuts: '/' focuses search, 'Escape' closes open modals
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+        if (e.key === "/" && !isTyping) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === "Escape") {
+          if (!editModal.classList.contains("hidden")) {
+            closeEditModal();
+          } else if (!lightboxModal.classList.contains("hidden")) {
+            closeLightbox();
+          }
+        }
+      });
+
+      // Initial Render
+      renderApks();
+      renderGuide();
+    })();
+  </script>
+</body>
+</html>
